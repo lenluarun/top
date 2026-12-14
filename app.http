@@ -1,0 +1,31 @@
+@baseUrl = http://localhost:3000
+@itemId = 507f1f77bcf86cd799439011
+
+POST {{baseUrl}}/items
+Content-Type: application/json
+
+{
+  "name": "Wireless Mouse",
+  "category": "electronics",
+  "brand": "LogiTech",
+  "price": 29.99,
+  "rating": 4.5,
+  "inStock": true
+}
+
+###
+GET {{baseUrl}}/items?search=mouse&category=electronics&minPrice=10&maxPrice=50&sortBy=price&order=asc&page=1&limit=5
+
+###
+GET {{baseUrl}}/items/{{itemId}}
+
+###
+PUT {{baseUrl}}/items/{{itemId}}
+Content-Type: application/json
+
+{
+  "price": 24.99
+}
+
+###
+DELETE {{baseUrl}}/items/{{itemId}}
